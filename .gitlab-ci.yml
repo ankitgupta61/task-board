@@ -1,0 +1,53 @@
+image: node:20
+ 
+stages:
+  - quality
+  - build
+  - deploy
+ 
+# -----------------------------
+# Quality gates: lint, typecheck, tests
+# -----------------------------
+before_script:
+  - npm ci
+ 
+lint:
+  stage: quality
+  script:
+    - npm run lint
+ 
+typecheck:
+  stage: quality
+  script:
+    - npm run typecheck
+ 
+test:
+  stage: quality
+  script:
+    - npm run test:ci
+ 
+# -----------------------------
+# Build
+# -----------------------------
+build:
+  stage: build
+  script:
+    - npm run build
+    - rm -rf public
+    - mv dist public
+  artifacts:
+    paths:
+      - public
+ 
+# -----------------------------
+# Deploy GitLab Pages
+# -----------------------------
+pages:
+  stage: deploy
+  script:
+    - echo "Deploying to GitLab Pages"
+  artifacts:
+    paths:
+      - public
+  # only:
+  #   - master

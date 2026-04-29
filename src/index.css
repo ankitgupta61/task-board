@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+}
+
+/* Tailwind v4: make `dark:` utilities depend on the `.dark` class */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Center native dialog element on page */
+dialog[open] {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-height: 90vh;
+  overflow-y: auto;
+  margin: 0;
+}
+
+/* Custom scrollbar for task columns */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+
+  .scrollbar-thumb-rounded {
+    scrollbar-color: rgb(156 163 175) transparent;
+  }
+
+  .dark .scrollbar-thumb-rounded {
+    scrollbar-color: rgb(75 85 99) transparent;
+  }
+}
+
+/* Smooth transitions for theme toggle */
+* {
+  transition-property: background-color, border-color, color;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}
+
+/* Override transition for dragging (perf) */
+[data-dragging="true"] * {
+  transition: none !important;
+}
+
+@keyframes toast-progress-shrink {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.toast-progress-bar {
+  transform-origin: left;
+  animation-name: toast-progress-shrink;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
